@@ -304,7 +304,15 @@ export default function BarChart({
               ))}
             </div>
 
-            <div className="absolute inset-0 pt-3 pb-8 pr-7 flex items-end justify-between gap-1">
+            <div
+              className={`absolute inset-0 pt-3 pb-8 pr-7 flex items-end justify-between ${
+                filteredData.length > 35
+                  ? "gap-[1px]"
+                  : filteredData.length > 14
+                  ? "gap-0.5"
+                  : "gap-1"
+              }`}
+            >
               {filteredData.map((item, index) => {
                 const actual = item.hoursWorked;
 
@@ -320,6 +328,16 @@ export default function BarChart({
 
                 const isHovered =
                   hoveredIndex === index;
+
+                const totalDays = filteredData.length;
+                const labelStep =
+                  totalDays <= 10 ? 1 : Math.ceil(totalDays / 7);
+                const showXLabel =
+                  totalDays <= 10 ||
+                  index === 0 ||
+                  index === totalDays - 1 ||
+                  (index % labelStep === 0 &&
+                    totalDays - 1 - index >= Math.ceil(labelStep / 2));
 
                 return (
                   <div
@@ -351,7 +369,7 @@ export default function BarChart({
                             }}
                             transition={{
                               duration: 0.45,
-                              delay: index * 0.03,
+                              delay: Math.min(index * 0.02, 0.4),
                               ease: "easeOut",
                             }}
                             className="absolute bottom-0 left-0 w-full bg-blue-500 dark:bg-blue-400 rounded-t-md"
@@ -424,15 +442,17 @@ export default function BarChart({
                       )}
                     </AnimatePresence>
 
-                    <div
-                      className={`absolute -bottom-6 text-[10px] whitespace-nowrap transition-colors ${
-                        isHovered
-                          ? "text-blue-500"
-                          : "text-zinc-400 dark:text-zinc-600"
-                      }`}
-                    >
-                      {formatDateLabel(item.date)}
-                    </div>
+                    {showXLabel && (
+                      <div
+                        className={`absolute -bottom-6 text-[10px] whitespace-nowrap transition-colors ${
+                          isHovered
+                            ? "text-blue-500"
+                            : "text-zinc-400 dark:text-zinc-600"
+                        }`}
+                      >
+                        {formatDateLabel(item.date)}
+                      </div>
+                    )}
                   </div>
                 );
               })}
