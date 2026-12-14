@@ -1,0 +1,455 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="100%" height="100%" style="background:#0b0f19; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="tier1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="tier2Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="tier3Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2e1065" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="tier4Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="pipelineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="highlightGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    
+    <!-- Filter for subtle drop shadow -->
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="glowBlue" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Markers for arrows -->
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#a855f7" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#10b981" />
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f43f5e" />
+    </marker>
+  </defs>
+
+  <!-- Title & Figure Header -->
+  <g id="header">
+    <rect x="40" y="30" width="1520" height="75" rx="14" fill="#111827" stroke="#1f2937" stroke-width="1.5" filter="url(#shadow)" />
+    <text x="70" y="66" fill="#f8fafc" font-size="22" font-weight="700" letter-spacing="0.5">Figure 5.1: Archer 4-Tier System Architecture &amp; LLM Processing Pipeline</text>
+    <text x="70" y="90" fill="#94a3b8" font-size="13" font-weight="400">High-throughput dataflow between Client Browser, Express API Gateway, Multi-Model AI Providers, and MongoDB Persistence Layer</text>
+    
+    <rect x="1340" y="48" width="190" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <circle cx="1360" cy="67" r="5" fill="#10b981" />
+    <text x="1375" y="72" fill="#cbd5e1" font-size="12" font-weight="600">PRODUCTION ARCH</text>
+  </g>
+
+  <!-- ================= TIER 1: PRESENTATION TIER ================= -->
+  <g id="tier1" transform="translate(40, 130)">
+    <rect width="330" height="810" rx="16" fill="url(#tier1Grad)" stroke="#2563eb" stroke-width="1.8" stroke-opacity="0.6" filter="url(#shadow)"/>
+    <rect x="16" y="16" width="298" height="42" rx="8" fill="#1d4ed8" fill-opacity="0.25" stroke="#3b82f6" stroke-width="1"/>
+    <text x="32" y="42" fill="#60a5fa" font-size="15" font-weight="700">TIER 1: PRESENTATION LAYER</text>
+    <text x="32" y="78" fill="#93c5fd" font-size="11" font-weight="500">Next.js 16 Web Client (React, Tailwind CSS)</text>
+
+    <!-- Browser Container Box -->
+    <rect x="16" y="95" width="298" height="695" rx="12" fill="#0f172a" fill-opacity="0.85" stroke="#334155" stroke-width="1.2"/>
+    
+    <!-- Client Browser Top Bar -->
+    <rect x="16" y="95" width="298" height="32" rx="12" fill="#1e293b"/>
+    <circle cx="36" cy="111" r="4.5" fill="#ef4444"/>
+    <circle cx="50" cy="111" r="4.5" fill="#f59e0b"/>
+    <circle cx="64" cy="111" r="4.5" fill="#10b981"/>
+    <rect x="85" y="102" width="215" height="18" rx="5" fill="#0f172a"/>
+    <text x="95" y="115" fill="#64748b" font-size="10">https://archer.app/dashboard</text>
+
+    <!-- Module 1: Dashboard -->
+    <g transform="translate(28, 142)">
+      <rect width="274" height="74" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="24" fill="#38bdf8" font-size="13" font-weight="600">📊 Project Dashboard</text>
+      <text x="14" y="44" fill="#94a3b8" font-size="10.5">Project Overview &amp; Health Metrics</text>
+      <text x="14" y="60" fill="#64748b" font-size="9.5">Embedded Live Viewport (iFrame)</text>
+    </g>
+
+    <!-- Module 2: Roadmap -->
+    <g transform="translate(28, 226)">
+      <rect width="274" height="74" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="24" fill="#38bdf8" font-size="13" font-weight="600">🗺️ Phased Roadmap View</text>
+      <text x="14" y="44" fill="#94a3b8" font-size="10.5">Sprint Decompositions &amp; Milestones</text>
+      <text x="14" y="60" fill="#64748b" font-size="9.5">Dependency Mapping &amp; Hour Estimates</text>
+    </g>
+
+    <!-- Module 3: Architecture Viewer -->
+    <g transform="translate(28, 310)">
+      <rect width="274" height="74" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="24" fill="#38bdf8" font-size="13" font-weight="600">🏛️ System Architecture UI</text>
+      <text x="14" y="44" fill="#94a3b8" font-size="10.5">Automated Blueprint &amp; Dataflow</text>
+      <text x="14" y="60" fill="#64748b" font-size="9.5">Component Boundaries &amp; Specs</text>
+    </g>
+
+    <!-- Module 4: Tech Stack Advisor -->
+    <g transform="translate(28, 394)">
+      <rect width="274" height="74" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="24" fill="#38bdf8" font-size="13" font-weight="600">⚡ Tech Stack Advisory</text>
+      <text x="14" y="44" fill="#94a3b8" font-size="10.5">AI Framework &amp; DB Selection</text>
+      <text x="14" y="60" fill="#64748b" font-size="9.5">Pros/Cons Trade-off Evaluations</text>
+    </g>
+
+    <!-- Module 5: Contextual AI Assistant -->
+    <g transform="translate(28, 478)">
+      <rect width="274" height="74" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.2"/>
+      <text x="14" y="24" fill="#c084fc" font-size="13" font-weight="600">🤖 Contextual AI Assistant</text>
+      <text x="14" y="44" fill="#94a3b8" font-size="10.5">Real-time Copilot Chat Interface</text>
+      <text x="14" y="60" fill="#64748b" font-size="9.5">Project-aware Code &amp; Design Prompts</text>
+    </g>
+
+    <!-- Module 6: Task Tracker -->
+    <g transform="translate(28, 562)">
+      <rect width="274" height="74" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="24" fill="#38bdf8" font-size="13" font-weight="600">📋 Task &amp; Kanban Tracker</text>
+      <text x="14" y="44" fill="#94a3b8" font-size="10.5">Status, Priority &amp; Effort Tracking</text>
+      <text x="14" y="60" fill="#64748b" font-size="9.5">Task Assignment &amp; Sprint Progress</text>
+    </g>
+
+    <!-- Auth & Client Transport -->
+    <g transform="translate(28, 650)">
+      <rect width="274" height="120" rx="8" fill="#0b1329" stroke="#1d4ed8" stroke-width="1"/>
+      <text x="14" y="25" fill="#60a5fa" font-size="11.5" font-weight="700">Client Transport &amp; Security</text>
+      <rect x="14" y="38" width="246" height="24" rx="5" fill="#1e293b"/>
+      <text x="24" y="54" fill="#38bdf8" font-size="10" font-family="monospace">REST API Client (Axios / Fetch)</text>
+      <rect x="14" y="68" width="246" height="24" rx="5" fill="#1e293b"/>
+      <text x="24" y="84" fill="#a78bfa" font-size="10" font-family="monospace">JWT Session Token Storage</text>
+      <rect x="14" y="98" width="246" height="16" rx="3" fill="#10b981" fill-opacity="0.15"/>
+      <text x="24" y="110" fill="#34d399" font-size="9" font-weight="600">TLS / HTTPS Secure Communication</text>
+    </g>
+  </g>
+
+  <!-- ================= TIER 2: EXPRESS GATEWAY & LLM PIPELINE ================= -->
+  <g id="tier2" transform="translate(420, 130)">
+    <rect width="470" height="810" rx="16" fill="url(#tier2Grad)" stroke="#7c3aed" stroke-width="1.8" stroke-opacity="0.6" filter="url(#shadow)"/>
+    <rect x="16" y="16" width="438" height="42" rx="8" fill="#6d28d9" fill-opacity="0.25" stroke="#8b5cf6" stroke-width="1"/>
+    <text x="32" y="42" fill="#c084fc" font-size="15" font-weight="700">TIER 2: EXPRESS GATEWAY &amp; APP SERVER</text>
+    <text x="32" y="78" fill="#ddd6fe" font-size="11" font-weight="500">Node.js Runtime • Express.js Framework • TypeScript Architecture</text>
+
+    <!-- Middleware Sub-box -->
+    <g transform="translate(20, 95)">
+      <rect width="430" height="76" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="16" y="22" fill="#a78bfa" font-size="11" font-weight="700">HTTP GATEWAY &amp; SECURITY MIDDLEWARE</text>
+      <g transform="translate(16, 32)">
+        <rect x="0" y="0" width="90" height="32" rx="6" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+        <text x="14" y="20" fill="#e2e8f0" font-size="10">JWT Auth</text>
+        
+        <rect x="100" y="0" width="90" height="32" rx="6" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+        <text x="114" y="20" fill="#e2e8f0" font-size="10">CORS Policy</text>
+
+        <rect x="200" y="0" width="95" height="32" rx="6" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+        <text x="210" y="20" fill="#e2e8f0" font-size="10">Rate Limiting</text>
+
+        <rect x="305" y="0" width="92" height="32" rx="6" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+        <text x="312" y="20" fill="#e2e8f0" font-size="10">Error Shield</text>
+      </g>
+    </g>
+
+    <!-- Application Controllers & Services -->
+    <g transform="translate(20, 185)">
+      <rect width="430" height="150" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="16" y="24" fill="#a78bfa" font-size="11" font-weight="700">BUSINESS SERVICES &amp; ROUTE CONTROLLERS</text>
+      
+      <!-- 4 Grid Cells -->
+      <g transform="translate(16, 36)">
+        <rect width="190" height="46" rx="6" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+        <text x="12" y="20" fill="#38bdf8" font-size="11" font-weight="600">Auth &amp; Project Controller</text>
+        <text x="12" y="36" fill="#94a3b8" font-size="9.5">Session, User &amp; Project State</text>
+      </g>
+      <g transform="translate(224, 36)">
+        <rect width="190" height="46" rx="6" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+        <text x="12" y="20" fill="#38bdf8" font-size="11" font-weight="600">Roadmap Generator Svc</text>
+        <text x="12" y="36" fill="#94a3b8" font-size="9.5">Phased Tasks &amp; Milestones</text>
+      </g>
+      <g transform="translate(16, 92)">
+        <rect width="190" height="46" rx="6" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+        <text x="12" y="20" fill="#38bdf8" font-size="11" font-weight="600">Architecture Synthesizer</text>
+        <text x="12" y="36" fill="#94a3b8" font-size="9.5">Component &amp; Flow Generator</text>
+      </g>
+      <g transform="translate(224, 92)">
+        <rect width="190" height="46" rx="6" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+        <text x="12" y="20" fill="#38bdf8" font-size="11" font-weight="600">Tech Stack Advisory Svc</text>
+        <text x="12" y="36" fill="#94a3b8" font-size="9.5">Dependency &amp; Stack Matcher</text>
+      </g>
+    </g>
+
+    <!-- CORE LLM PROCESSING PIPELINE HIGHLIGHT BOX -->
+    <g transform="translate(20, 350)">
+      <rect width="430" height="438" rx="12" fill="#111827" stroke="#ec4899" stroke-width="1.8" filter="url(#shadow)"/>
+      
+      <!-- Pipeline Badge Header -->
+      <rect x="16" y="14" width="398" height="34" rx="6" fill="url(#pipelineGrad)"/>
+      <text x="35" y="36" fill="#ffffff" font-size="13" font-weight="700" letter-spacing="0.5">CORE LLM PROCESSING PIPELINE</text>
+
+      <!-- Step 1: Prompt Assembly -->
+      <g transform="translate(20, 60)">
+        <rect width="390" height="98" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+        <circle cx="28" cy="24" r="12" fill="#0284c7"/>
+        <text x="24" y="28" fill="#ffffff" font-size="11" font-weight="700">1</text>
+        <text x="50" y="26" fill="#38bdf8" font-size="12" font-weight="700">Prompt Engineering &amp; Context Assembly</text>
+        <text x="20" y="52" fill="#cbd5e1" font-size="10.5">• System Prompt &amp; Specialized Architectural Rules Injection</text>
+        <text x="20" y="68" fill="#cbd5e1" font-size="10.5">• Natural Language Spec &amp; Target Constraints Contextualization</text>
+        <text x="20" y="84" fill="#cbd5e1" font-size="10.5">• Strict JSON Schema Formatting Directives &amp; Few-Shot Prompts</text>
+      </g>
+
+      <!-- Connecting Down Arrow 1 -->
+      <line x1="215" y1="162" x2="215" y2="182" stroke="#a855f7" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+
+      <!-- Step 2: Multi-Model Gateway & Router -->
+      <g transform="translate(20, 185)">
+        <rect width="390" height="98" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+        <circle cx="28" cy="24" r="12" fill="#7e22ce"/>
+        <text x="24" y="28" fill="#ffffff" font-size="11" font-weight="700">2</text>
+        <text x="50" y="26" fill="#c084fc" font-size="12" font-weight="700">Multi-Model Gateway &amp; Provider Dispatch</text>
+        <text x="20" y="52" fill="#cbd5e1" font-size="10.5">• Intelligent Model Selection (OpenRouter / Gemini / Groq)</text>
+        <text x="20" y="68" fill="#cbd5e1" font-size="10.5">• Dynamic Failover, Retries &amp; Rate-Limit Backoff Strategy</text>
+        <text x="20" y="84" fill="#cbd5e1" font-size="10.5">• Token Budget Management &amp; Streaming Response Buffer</text>
+      </g>
+
+      <!-- Connecting Down Arrow 2 -->
+      <line x1="215" y1="287" x2="215" y2="307" stroke="#ec4899" stroke-width="2.5" marker-end="url(#arrow-pink)"/>
+
+      <!-- Step 3: Defensive Response Repair Engine -->
+      <g transform="translate(20, 310)">
+        <rect width="390" height="114" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+        <circle cx="28" cy="24" r="12" fill="#be185d"/>
+        <text x="24" y="28" fill="#ffffff" font-size="11" font-weight="700">3</text>
+        <text x="50" y="26" fill="#f472b6" font-size="12" font-weight="700">Defensive Response Repair &amp; JSON Validator</text>
+        <text x="20" y="50" fill="#cbd5e1" font-size="10.5">• Automated JSON Schema Compliance Check (Zod / JSON-Schema)</text>
+        <text x="20" y="66" fill="#cbd5e1" font-size="10.5">• Syntactic Heuristic Repair (Balancing braces, brackets, quotes)</text>
+        <text x="20" y="82" fill="#cbd5e1" font-size="10.5">• Truncation Recovery (Handles strict token limit cutoffs)</text>
+        <text x="20" y="98" fill="#10b981" font-size="10" font-weight="600">✓ Guaranteed 100% deterministic downstream schema payload</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= TIER 3: MULTI-MODEL AI PROVIDERS ================= -->
+  <g id="tier3" transform="translate(940, 130)">
+    <rect width="300" height="810" rx="16" fill="url(#tier3Grad)" stroke="#c084fc" stroke-width="1.8" stroke-opacity="0.6" filter="url(#shadow)"/>
+    <rect x="16" y="16" width="268" height="42" rx="8" fill="#7e22ce" fill-opacity="0.25" stroke="#a855f7" stroke-width="1"/>
+    <text x="28" y="42" fill="#e9d5ff" font-size="14" font-weight="700">TIER 3: MULTI-MODEL AI</text>
+    <text x="28" y="78" fill="#c084fc" font-size="11" font-weight="500">External Model Inference Cloud</text>
+
+    <!-- Provider Box 1: OpenRouter -->
+    <g transform="translate(18, 100)">
+      <rect width="264" height="200" rx="10" fill="#111827" stroke="#3b82f6" stroke-width="1.2"/>
+      <rect x="14" y="14" width="236" height="34" rx="6" fill="#1e293b"/>
+      <text x="26" y="36" fill="#60a5fa" font-size="13" font-weight="700">🌐 OpenRouter API</text>
+      
+      <rect x="14" y="58" width="236" height="30" rx="5" fill="#0f172a" stroke="#334155" stroke-width="0.8"/>
+      <text x="24" y="77" fill="#e2e8f0" font-size="10.5">Anthropic Claude 3.5 Sonnet</text>
+      
+      <rect x="14" y="94" width="236" height="30" rx="5" fill="#0f172a" stroke="#334155" stroke-width="0.8"/>
+      <text x="24" y="113" fill="#e2e8f0" font-size="10.5">OpenAI GPT-4o / GPT-4o-mini</text>
+
+      <rect x="14" y="130" width="236" height="30" rx="5" fill="#0f172a" stroke="#334155" stroke-width="0.8"/>
+      <text x="24" y="149" fill="#e2e8f0" font-size="10.5">DeepSeek Coder / DeepSeek-V3</text>
+
+      <text x="18" y="184" fill="#94a3b8" font-size="9.5">Universal Fallback &amp; Multi-LLM Gateway</text>
+    </g>
+
+    <!-- Provider Box 2: Google Gemini -->
+    <g transform="translate(18, 330)">
+      <rect width="264" height="190" rx="10" fill="#111827" stroke="#10b981" stroke-width="1.2"/>
+      <rect x="14" y="14" width="236" height="34" rx="6" fill="#1e293b"/>
+      <text x="26" y="36" fill="#34d399" font-size="13" font-weight="700">✨ Google Gemini API</text>
+
+      <rect x="14" y="58" width="236" height="30" rx="5" fill="#0f172a" stroke="#334155" stroke-width="0.8"/>
+      <text x="24" y="77" fill="#e2e8f0" font-size="10.5">Gemini 1.5 Pro (Large Context)</text>
+
+      <rect x="14" y="94" width="236" height="30" rx="5" fill="#0f172a" stroke="#334155" stroke-width="0.8"/>
+      <text x="24" y="113" fill="#e2e8f0" font-size="10.5">Gemini 1.5 Flash (Ultra-Fast)</text>
+
+      <text x="18" y="148" fill="#94a3b8" font-size="9.5">• 1M+ Token Context Window</text>
+      <text x="18" y="168" fill="#94a3b8" font-size="9.5">• Structured JSON Mode Native Output</text>
+    </g>
+
+    <!-- Provider Box 3: Groq Cloud -->
+    <g transform="translate(18, 550)">
+      <rect width="264" height="190" rx="10" fill="#111827" stroke="#f59e0b" stroke-width="1.2"/>
+      <rect x="14" y="14" width="236" height="34" rx="6" fill="#1e293b"/>
+      <text x="26" y="36" fill="#fbbf24" font-size="13" font-weight="700">⚡ Groq Cloud LPU</text>
+
+      <rect x="14" y="58" width="236" height="30" rx="5" fill="#0f172a" stroke="#334155" stroke-width="0.8"/>
+      <text x="24" y="77" fill="#e2e8f0" font-size="10.5">Llama 3.3 70B Versatile</text>
+
+      <rect x="14" y="94" width="236" height="30" rx="5" fill="#0f172a" stroke="#334155" stroke-width="0.8"/>
+      <text x="24" y="113" fill="#e2e8f0" font-size="10.5">Mixtral 8x7B (MoE)</text>
+
+      <text x="18" y="148" fill="#94a3b8" font-size="9.5">• Sub-second Token Generation (&gt;500 t/s)</text>
+      <text x="18" y="168" fill="#94a3b8" font-size="9.5">• Real-time Interactive Chat Assistant</text>
+    </g>
+
+    <text x="24" y="780" fill="#a78bfa" font-size="10.5" font-style="italic">Bi-directional streaming &amp; completion</text>
+  </g>
+
+  <!-- ================= TIER 4: MONGODB PERSISTENCE LAYER ================= -->
+  <g id="tier4" transform="translate(1280, 130)">
+    <rect width="280" height="810" rx="16" fill="url(#tier4Grad)" stroke="#10b981" stroke-width="1.8" stroke-opacity="0.6" filter="url(#shadow)"/>
+    <rect x="16" y="16" width="248" height="42" rx="8" fill="#059669" fill-opacity="0.25" stroke="#10b981" stroke-width="1"/>
+    <text x="28" y="42" fill="#6ee7b7" font-size="14" font-weight="700">TIER 4: PERSISTENCE LAYER</text>
+    <text x="28" y="78" fill="#a7f3d0" font-size="11" font-weight="500">MongoDB Database (Mongoose ODM)</text>
+
+    <!-- Mongo DB Drum Graphic -->
+    <g transform="translate(18, 100)">
+      <rect width="244" height="690" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+      
+      <!-- Cylindrical Header -->
+      <path d="M 22 25 C 22 15, 222 15, 222 25 C 222 35, 22 35, 22 25 Z" fill="#065f46" stroke="#10b981" stroke-width="1.2"/>
+      <path d="M 22 25 L 22 55 C 22 65, 222 65, 222 55 L 222 25 Z" fill="#047857" stroke="#10b981" stroke-width="1.2"/>
+      <text x="56" y="46" fill="#ffffff" font-size="12" font-weight="700">MongoDB Replica Set</text>
+
+      <!-- Mongoose ODM Badge -->
+      <rect x="22" y="75" width="200" height="26" rx="5" fill="#1e293b" stroke="#10b981" stroke-width="0.8"/>
+      <text x="32" y="92" fill="#34d399" font-size="10.5" font-weight="600">Mongoose Schema Validation</text>
+
+      <!-- Collections List -->
+      <g transform="translate(22, 115)">
+        <text x="6" y="18" fill="#94a3b8" font-size="11" font-weight="700">COLLECTIONS &amp; SCHEMAS</text>
+
+        <!-- Col 1 -->
+        <g transform="translate(0, 30)">
+          <rect width="200" height="52" rx="6" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>
+          <text x="12" y="20" fill="#f8fafc" font-size="11" font-weight="600">📁 Users &amp; Auth</text>
+          <text x="12" y="38" fill="#94a3b8" font-size="9">Credentials, OAuth IDs, Sessions</text>
+        </g>
+
+        <!-- Col 2 -->
+        <g transform="translate(0, 92)">
+          <rect width="200" height="52" rx="6" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>
+          <text x="12" y="20" fill="#f8fafc" font-size="11" font-weight="600">📁 Projects</text>
+          <text x="12" y="38" fill="#94a3b8" font-size="9">Metadata, Specs, Repo, Live URLs</text>
+        </g>
+
+        <!-- Col 3 -->
+        <g transform="translate(0, 154)">
+          <rect width="200" height="52" rx="6" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>
+          <text x="12" y="20" fill="#f8fafc" font-size="11" font-weight="600">📁 Roadmaps &amp; Tasks</text>
+          <text x="12" y="38" fill="#94a3b8" font-size="9">Phased Milestones, Dependencies</text>
+        </g>
+
+        <!-- Col 4 -->
+        <g transform="translate(0, 216)">
+          <rect width="200" height="52" rx="6" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>
+          <text x="12" y="20" fill="#f8fafc" font-size="11" font-weight="600">📁 Architecture Blueprints</text>
+          <text x="12" y="38" fill="#94a3b8" font-size="9">Components, Flows &amp; Schemas</text>
+        </g>
+
+        <!-- Col 5 -->
+        <g transform="translate(0, 278)">
+          <rect width="200" height="52" rx="6" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>
+          <text x="12" y="20" fill="#f8fafc" font-size="11" font-weight="600">📁 Tech Stack Profiles</text>
+          <text x="12" y="38" fill="#94a3b8" font-size="9">Frameworks, Libraries, DB choices</text>
+        </g>
+
+        <!-- Col 6 -->
+        <g transform="translate(0, 340)">
+          <rect width="200" height="52" rx="6" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>
+          <text x="12" y="20" fill="#f8fafc" font-size="11" font-weight="600">📁 Assistant Chat Logs</text>
+          <text x="12" y="38" fill="#94a3b8" font-size="9">Session Dialogues &amp; Prompt History</text>
+        </g>
+      </g>
+
+      <!-- ACID & Indexing -->
+      <g transform="translate(22, 530)">
+        <rect width="200" height="74" rx="6" fill="#064e3b" fill-opacity="0.4" stroke="#059669" stroke-width="0.8"/>
+        <text x="12" y="22" fill="#6ee7b7" font-size="10" font-weight="700">DATA GUARANTEES</text>
+        <text x="12" y="40" fill="#a7f3d0" font-size="9.5">• Compound Indexes for Speed</text>
+        <text x="12" y="58" fill="#a7f3d0" font-size="9.5">• Document-Level ACID Locks</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= DATAFLOW CONNECTORS & ARROWS ================= -->
+
+  <!-- Tier 1 to Tier 2 (REST API Calls & Responses) -->
+  <g id="connector-t1-t2">
+    <!-- Outgoing Request -->
+    <path d="M 370 290 L 420 290" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+    <rect x="372" y="266" width="46" height="18" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="0.8"/>
+    <text x="375" y="279" fill="#38bdf8" font-size="8.5" font-family="monospace">POST</text>
+
+    <!-- Return Response -->
+    <path d="M 420 330 L 370 330" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-blue)"/>
+    <rect x="372" y="336" width="46" height="18" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="0.8"/>
+    <text x="375" y="349" fill="#94a3b8" font-size="8.5" font-family="monospace">JSON</text>
+
+    <!-- Auth Bearer Token line -->
+    <path d="M 370 710 L 420 710" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <rect x="372" y="688" width="46" height="18" rx="4" fill="#0f172a" stroke="#60a5fa" stroke-width="0.8"/>
+    <text x="376" y="700" fill="#60a5fa" font-size="8" font-family="monospace">Bearer</text>
+  </g>
+
+  <!-- Tier 2 to Tier 3 (LLM Pipeline to Multi-Model Providers) -->
+  <g id="connector-t2-t3">
+    <!-- Forward Prompt Call (from Step 2 Dispatcher to OpenRouter/Gemini/Groq) -->
+    <path d="M 890 390 C 915 390, 915 220, 940 220" stroke="#a855f7" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+    <path d="M 890 410 C 915 410, 915 410, 940 410" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-emerald)"/>
+    <path d="M 890 430 C 915 430, 915 630, 940 630" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+
+    <!-- Streaming / JSON Ingestion Response (from AI Providers back to Step 3 Repair) -->
+    <path d="M 940 240 C 915 240, 915 680, 890 680" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-pink)"/>
+    <path d="M 940 430 C 915 430, 915 700, 890 700" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-pink)"/>
+    <path d="M 940 650 C 915 650, 915 720, 890 720" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-pink)"/>
+  </g>
+
+  <!-- Tier 2 to Tier 4 (Express Controllers to MongoDB via Mongoose) -->
+  <g id="connector-t2-t4">
+    <!-- Express Server to MongoDB (Curved Underneath or Top Connection) -->
+    <!-- Let's run a direct pipeline line across the top: Tier 2 verified data -> MongoDB -->
+    <path d="M 890 750 C 1085 750, 1085 750, 1280 750" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-emerald)"/>
+    <rect x="1035" y="736" width="100" height="24" rx="5" fill="#0b1329" stroke="#10b981" stroke-width="1"/>
+    <text x="1042" y="752" fill="#34d399" font-size="9" font-family="monospace">Validated CRUD</text>
+
+    <path d="M 1280 775 C 1085 775, 1085 775, 890 775" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-emerald)"/>
+    <rect x="1035" y="780" width="100" height="22" rx="5" fill="#0b1329" stroke="#10b981" stroke-width="0.8"/>
+    <text x="1045" y="794" fill="#a7f3d0" font-size="9" font-family="monospace">Doc Result</text>
+  </g>
+
+  <!-- Footer Legend -->
+  <g id="footer" transform="translate(40, 955)">
+    <rect width="1520" height="35" rx="8" fill="#111827" stroke="#1f2937" stroke-width="1"/>
+    <circle cx="60" cy="18" r="4" fill="#38bdf8"/>
+    <text x="72" y="22" fill="#94a3b8" font-size="10.5">REST / HTTPS Request</text>
+
+    <line x1="220" y1="18" x2="250" y2="18" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="260" y="22" fill="#94a3b8" font-size="10.5">Asynchronous Response</text>
+
+    <circle cx="430" cy="18" r="4" fill="#a855f7"/>
+    <text x="442" y="22" fill="#94a3b8" font-size="10.5">Prompt Ingestion &amp; Dispatch</text>
+
+    <line x1="620" y1="18" x2="650" y2="18" stroke="#ec4899" stroke-width="2" stroke-dasharray="3 3"/>
+    <text x="660" y="22" fill="#94a3b8" font-size="10.5">Streaming LLM Response Repair</text>
+
+    <circle cx="870" cy="18" r="4" fill="#10b981"/>
+    <text x="882" y="22" fill="#94a3b8" font-size="10.5">Mongoose ODM Persistent Storage</text>
+
+    <text x="1310" y="22" fill="#64748b" font-size="10.5">Archer System Architecture v1.0</text>
+  </g>
+</svg>

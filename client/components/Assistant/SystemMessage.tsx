@@ -5,12 +5,17 @@ import CodeBlock from "./CodeBlock";
 
 interface SystemMessageProps {
   message: string;
+  fullWidth?: boolean;
 }
 
-function SystemMessage({ message }: SystemMessageProps) {
+function SystemMessage({ message, fullWidth = false }: SystemMessageProps) {
   return (
     <div className="w-full">
-      <div className="max-w-[85%] sm:max-w-[75%] lg:max-w-[80%] text-sm text-zinc-800 dark:text-zinc-200">
+      <div
+        className={`${
+          fullWidth ? "w-full" : "max-w-[85%] sm:max-w-[75%] lg:max-w-[80%]"
+        } text-sm text-zinc-800 dark:text-zinc-200`}
+      >
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{

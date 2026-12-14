@@ -16,6 +16,7 @@ export interface IRoadmapPhase {
     priority: "low" | "medium" | "high";
     status: "not_started" | "in_progress" | "completed" | "blocked";
     dependencies: string[];
+    guide?: string | null;
     startDateTime?: Date | null;
     completionDateTime?: Date | null;
   }[];
@@ -66,6 +67,7 @@ const roadmapPhaseSchema = new Schema<IRoadmapPhase>({
         default: "not_started",
       },
       dependencies: [{ type: String }],
+      guide: { type: String, default: null },
       startDateTime: { type: Date, default: null },
       completionDateTime: { type: Date, default: null },
     },

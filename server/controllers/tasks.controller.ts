@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { roadmapService } from "../services/roadmap.service";
+import { taskGuideService } from "../services/taskGuide.service";
 
 export class TasksController {
   // =========================
@@ -195,6 +196,76 @@ export class TasksController {
       return res.status(statusCode).json({
         success: false,
         message: error.message || "Failed to delete task",
+      });
+    }
+  };
+
+  // =========================
+  // GENERATE TASK CLARIFICATION & EXECUTION GUIDE
+  // POST /api/tasks/guide
+  // =========================
+  public generateTaskGuide = async (req: Request, res: Response) => {
+    try {
+      const {
+        projectId,
+        roadmapId,
+        phaseNumber,
+        phaseTitle,
+        phaseDescription,
+        phaseDifficulty,
+        taskId,
+        taskTitle,
+        taskDescription,
+        estimatedHours,
+        priority,
+        status,
+        dependencies,
+        forceRegenerate,
+      } = req.body;
+
+      if (!taskTitle || typeof taskTitle !== "string" || !taskTitle.trim()) {
+        return res.status(400).json({
+          success: false,
+          message: "Task title is required",
+        });
+      }
+
+      if (!projectId && !roadmapId) {
+        return res.status(400).json({
+          success: false,
+          message: "Project ID or Roadmap ID is required for system context",
+        });
+      }
+
+      const result = await taskGuideService.generateTaskGuide({
+        projectId,
+        roadmapId,
+        phaseNumber,
+        phaseTitle,
+        phaseDescription,
+        phaseDifficulty,
+        taskId,
+        taskTitle: taskTitle.trim(),
+        taskDescription,
+        estimatedHours,
+        priority,
+        status,
+        dependencies,
+        forceRegenerate: Boolean(forceRegenerate),
+      });
+
+      return res.status(200).json({
+        success: true,
+        data: {
+          markdown: result.markdown,
+          cached: result.cached,
+        },
+      });
+    } catch (error: any) {
+      console.error("Generate task guide error:", error);
+      return res.status(500).json({
+        success: false,
+        message: error.message || "Failed to generate task guide",
       });
     }
   };

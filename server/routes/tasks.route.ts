@@ -3,6 +3,9 @@ import { tasksController } from "../controllers/tasks.controller";
 
 const router = Router();
 
+// Generate AI task clarification & execution guide in Markdown
+router.post("/guide", tasksController.generateTaskGuide);
+
 // Add new task to an existing phase of a roadmap
 router.post("/roadmap/:roadmapId/phase/:phaseNumber", tasksController.addTask);
 router.post("/", tasksController.addTask);
